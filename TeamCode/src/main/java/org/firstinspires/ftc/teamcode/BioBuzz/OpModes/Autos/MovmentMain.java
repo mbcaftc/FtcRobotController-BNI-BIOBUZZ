@@ -17,14 +17,16 @@ public class MovmentMain extends AutoMain{
     protected static  UniPose MidUnderHive = new UniPose(83, 72);//3
 
     protected static  UniPose MidAroundCloseHive = new UniPose(84, 72);//this is close to flower//4
-    protected static  UniPose MidAroundCloseHumans = new UniPose (124, 72 );//this is close to humans//5
+    protected static  UniPose MidAroundCloseHumans = new UniPose (126, 72 );//this is close to humans//5
+    protected static  UniPose MidAroundCloseHumansB = new UniPose (130, 58 );//this is close to humans//5
+
     protected static  UniPose StartFarLeft = new UniPose(83, 132);//6
     protected static  UniPose StartFarLeftFront = new UniPose(83, 120);
     protected static final UniPose StartFarLeftTileRight = new UniPose(107, 132);//StartFarLeft moved one tile (24 in) right
     protected static final UniPose StartRightRight = new UniPose(106, 132);//7
 
     protected static final UniPose ParkPoseA = new UniPose(128, 47);//11
-    protected static final UniPose ParkPoseB = new UniPose(128, 25);//12
+    protected static final UniPose ParkPoseB = new UniPose(128, 25);//12 close
     protected static final UniPose LooseBallsPickup =  new UniPose(133, 132);//13
     protected static final UniPose PreLooseBallsPickup =  new UniPose(110, 132);//
     protected static final UniPose Quadrant1Center = new UniPose(108, 108);//15
