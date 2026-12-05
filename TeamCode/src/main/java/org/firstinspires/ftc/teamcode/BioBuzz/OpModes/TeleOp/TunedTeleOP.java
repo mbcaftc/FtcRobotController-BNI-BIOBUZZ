@@ -545,7 +545,7 @@ public class TunedTeleOP extends OpMode{
         //Extra Motors
         intakeMotor = addMotor(hardwareMap, "intake", true, true);
         //intakeMotorTwo= addMotor(hardwareMap, "intakeTwo", true, true);
-        launcherMotor = addMotorEx(hardwareMap, "launcher", true, false, true);//Float so the flywheel coasts
+        launcherMotor = addMotorEx(hardwareMap, "launcher", false, false, true);//Float so the flywheel coasts
 
         //Init servos
         transferServo = addCRServo(hardwareMap, "transfer", true);
