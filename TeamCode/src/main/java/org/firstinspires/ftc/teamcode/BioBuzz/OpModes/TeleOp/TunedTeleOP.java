@@ -34,68 +34,24 @@ import java.util.Collections;
 import java.util.List;
 public class TunedTeleOP extends OpMode{
     public TunedTeleOP(){}
-    //CURRENT CONFIG
-    /*
-    * ---Control Hub Params---
-    * Motors:
-    * 0-FL
-    * 1-BL
-    * 2-BR
-    * 3-FR
-    *
-    * ---Expansion Hub Params---
-    * Motors:
-    * 0-intake
-    * 1-launcher
-    *
-    * Servos:
-    * (CRServos)
-    * 0-transfer
-    * 1-turret
-    * (Servo)
-    * 2-LED
-    * (CRServo)
-    * 3-pollen
-    *
-    * Analog Input Devices
-    * (Analog Input)
-    * 0-axon
-    *
-    * I2C Bus:
-    * (REV internal IMU (BNO055))
-    * Bus 0-imu
-    * (GoBilda Pinpoint Odometry Computer)
-    * Bus 1-ODO
-    * (GoBildaPrism RGB Driver)
-    * 3-PRISM
-    *
-    * ---Other Devices---
-    * Limelight - LL
-    *
-    * */
 
     //<editor-fold desc="Tuning">
     private double lastError = 0;
     private double integralSum = 0;
 
-    private final double BASE_kP = 0.0015;
+    private final double BASE_kP = 0.004;
     private final double BASE_kI = 0.0001;
-    private final double BASE_kD = 0.00005;
+    private final double BASE_kD = 0.00000001;
     private final double kF = 0.00035;
     double last = 0;
     Timer OpModeTimer;
-    //</editor-fold>
-    //<editor-fold desc="Environment Vars">
-    public boolean blueTeam = true;
-    public double flowerHeight = .57;
     //</editor-fold>
     //<editor-fold desc="AutoTargeting Variables">
     //Limelight Cam data
     protected LLResult result;
     //Auto Correct X Variation
-    double autoVariation = 2;
+    double autoVariation = 1;
     //Autocorrect rotation speed
-    double autoSpeed = .5;
     double pastAxonPosition = 0;
     double totalAxonTravel = 0;
     double turretCurrentHeading = 0;
@@ -105,7 +61,8 @@ public class TunedTeleOP extends OpMode{
     double maxTurretPower = 0.35;
     double turretDirection = -1; // flip to -1 if it turns away from the tag
     double turretHeadingSign = 1; // flip to -1 if recentering turns away from center (1 = positive power increases heading)
-    double maxTurretAngle = 75;  // degrees either side of center the turret is allowed to go
+    double maxTurretAngle = 150;  // degrees either side of center the turret is allowed to go
+    double minTurretAngle = -74;
 
     //Tags to detect
     public boolean blueSide;
@@ -118,11 +75,8 @@ public class TunedTeleOP extends OpMode{
     public GoBildaPrismDriver LEDStrip;
     public Servo led;
     public DcMotor intakeMotor;
-    public DcMotor intakeMotorTwo;
     public DcMotorEx launcherMotor;
     public CRServo transferServo;
-    public CRServo spinNoBackServo;
-    public Servo flowerAxon;
     public DcMotor FrontRight;
     public DcMotor FrontLeft;
     public DcMotor BackRight;
@@ -149,40 +103,24 @@ public class TunedTeleOP extends OpMode{
     boolean launcherTrigger = false;
     boolean intakeTrigger = false;
     boolean transferTrigger = false;
-    boolean flowerAxonTrigger = false;
     //</editor-fold>
     //<editor-fold desc="Launching Variables">
-    public double pollenNearVelocity = 930;
-    public double pollenFarVelocity = 1055;
+    public double pollenNearVelocity = 1450;
+    public double pollenFarVelocity = 1475;
     public double pollenTargetVelocity = pollenNearVelocity;
-    public double nectarTargetVelocity = 1200;
-    public double velocityStep = 25;//Ticks/sec changed per dpad press
+    public double velocityStep = 25;
     public double axonIncrementAmount = 0;
 
-    public boolean useVelocity = true;
-    
     //</editor-fold>
-    //Strip is solid green while inside the autotarget window, alliance color otherwise
-    protected boolean stripOnTarget = false;
-    public void setStripOnTarget(boolean onTarget) {
-        //Only write to the strip when it changes, I2C writes every loop slow the loop down
-        if (onTarget == stripOnTarget) return;
-        stripOnTarget = onTarget;
-        LEDStrip.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, new PrismAnimations.Solid(onTarget ? Color.GREEN : (blueTeam ? Color.BLUE : Color.RED)));
-    }
     public void autoTarget() {
         if (gamepad2.y) {
             result = limelight.getLatestResult();
 
             double FavgX = 0;
-            double FavgY = 0;
-            double Fang = 0;
             double FYoffset = 0;
             int FTags = 0;
 
             double BavgX = 0;
-            double BavgY = 0;
-            double Bang = 0;
             double BYoffset = 0;
             int BTags = 0;
 
@@ -197,16 +135,12 @@ public class TunedTeleOP extends OpMode{
                     if (fr.getFiducialId() >= 38 && fr.getFiducialId() <= 41) {
                         FTags++;
                         FavgX += fr.getTargetXDegrees();
-                        FavgY += fr.getTargetYDegrees();
-                        Fang += targetPose.getOrientation().getYaw(AngleUnit.DEGREES);
                         FYoffset += targetPose.getPosition().y;
                     }
                     //BlueBack Cluster
                     if (fr.getFiducialId() >= 42 && fr.getFiducialId() <= 45) {
                         BTags++;
                         BavgX += fr.getTargetXDegrees();
-                        BavgY += fr.getTargetYDegrees();
-                        Bang += targetPose.getOrientation().getYaw(AngleUnit.DEGREES);
                         BYoffset += targetPose.getPosition().y;
                     }
                 }
@@ -215,16 +149,12 @@ public class TunedTeleOP extends OpMode{
                     if (fr.getFiducialId() >= 30 && fr.getFiducialId() <= 33) {
                         BTags++;
                         BavgX += fr.getTargetXDegrees();
-                        BavgY += fr.getTargetYDegrees();
-                        Bang += targetPose.getOrientation().getYaw(AngleUnit.DEGREES);
                         BYoffset += targetPose.getPosition().y;
                     }
                     //RedFront Cluster
                     if (fr.getFiducialId() >= 34 && fr.getFiducialId() <= 37) {
                         FTags++;
                         FavgX += fr.getTargetXDegrees();
-                        FavgY += fr.getTargetYDegrees();
-                        Fang += targetPose.getOrientation().getYaw(AngleUnit.DEGREES);
                         FYoffset += targetPose.getPosition().y;
                     }
                 }
@@ -362,12 +292,6 @@ public class TunedTeleOP extends OpMode{
         telemetry.addData("Axon Position: %.2f Degrees", turretCurrentHeading);
         telemetry.addData("Using Default config: ", config1);
         telemetry.addData("Axon Increment: ", axonIncrementAmount);
-        telemetry.addData("FR", FrontRight.getPower());
-        telemetry.addData("FL", FrontLeft.getPower());
-        telemetry.addData("BR", BackRight.getPower());
-        telemetry.addData("BL", BackLeft.getPower());
-        telemetry.addData("Flower Percent: ", flowerHeight);
-        if(!useVelocity){telemetry.addData("Current Power: ", launcherMotor.getPower());}
         telemetry.update();
     }
     public void calcTurretPos(){
@@ -404,23 +328,12 @@ public class TunedTeleOP extends OpMode{
         //Step once per press, not every loop while held
         if(gamepad2.dpadDownWasPressed()){pollenTargetVelocity = Math.max(0, pollenTargetVelocity - velocityStep);}
         if(gamepad2.dpadUpWasPressed()){pollenTargetVelocity += velocityStep;}
-        if(gamepad2.dpadLeftWasPressed()){flowerHeight -= .01;}
-        if(gamepad2.dpadRightWasPressed()){flowerHeight += .01;}
-
-        if(gamepad2.rightBumperWasPressed()){useVelocity = !useVelocity;}
 
         if(gamepad1.xWasPressed()){config1 = !config1;}
 
-        if(gamepad1.dpadUpWasPressed()){
-            blueTeam = !blueTeam;
-            //Switch LED strip color based on blueteam var
-            LEDStrip.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, new PrismAnimations.Solid(blueTeam ? Color.BLUE : Color.RED));
-            stripOnTarget = false;
-        }
 
-
-        if(gamepad2.bWasPressed()){pollenTargetVelocity = pollenNearVelocity;}
-        if(gamepad2.xWasPressed()){pollenTargetVelocity = pollenFarVelocity;}
+        if(gamepad2.xWasPressed()){pollenTargetVelocity = pollenNearVelocity;}
+        if(gamepad2.bWasPressed()){pollenTargetVelocity = pollenFarVelocity;}
         //Zero the turret, wherever it is now becomes 0 degrees
         if(gamepad2.rightStickButtonWasPressed()){
             totalAxonTravel = 0;
@@ -432,15 +345,11 @@ public class TunedTeleOP extends OpMode{
     public void runLauncher(){
         //Velocity control when on, coast down when off instead of braking the flywheel
         if(launcherTrigger){
-            if(useVelocity) {
-                burnerLaunch(pollenTargetVelocity, 2);
-            }
-            else{
-                launcherMotor.setPower(.8f);
-                LEDCon(led, 2);
-            }
+            burnerLaunch(pollenTargetVelocity, 2);
         }
-        else{launcherMotor.setPower(0);}
+        else{
+            launcherMotor.setPower(0);
+        }
     }
     public void burnerLaunch(double launchSpeed, double aggressiveness) {
         if (launcherMotor.getMode() != DcMotor.RunMode.RUN_WITHOUT_ENCODER) {
@@ -475,23 +384,6 @@ public class TunedTeleOP extends OpMode{
         //Ramp up power faster if under 40 under target
         double power = error > 40 ? 1 : Range.clip(pTerm + iTerm + dTerm + fTerm, 0, 1.0);
         launcherMotor.setPower(power);
-        //Only go if wanting to fire
-        if(transferTrigger){
-            if (currentVelocity > launchSpeed - 30) {
-                transferServo.setPower(.7);
-                pollenServo.setPower(-.7);
-                spinNoBackServo.setPower(-1);
-                intakeMotor.setPower(-1);
-                //Only stop feeding if ball was just launched
-            } else if(currentVelocity < launchSpeed - 60){
-                transferServo.setPower(0);
-                pollenServo.setPower(0);
-            }
-        }
-        else{
-            transferServo.setPower(0);
-            pollenServo.setPower(0);
-        }
     }
     public void runMotors(){
         //Check if any movement inputs are greater than .2 deadzone
@@ -515,16 +407,14 @@ public class TunedTeleOP extends OpMode{
         double turretPower = axonIncrementAmount == 0.0 ? (Math.abs(gamepad2.left_stick_x) > 0.1 ? gamepad2.left_stick_x : 0) : axonIncrementAmount;
         //Soft limits, don't let the turret go past maxTurretAngle either way (auto or manual)
         double headingChange = turretPower * turretHeadingSign;
-        if ((turretCurrentHeading > maxTurretAngle && headingChange > 0) || (turretCurrentHeading < -maxTurretAngle && headingChange < 0)) {
+        if ((turretCurrentHeading > maxTurretAngle && headingChange > 0) || (turretCurrentHeading < minTurretAngle && headingChange < 0)) {
             turretPower = 0;
         }
         turretServo.setPower(turretPower);
         axonIncrementAmount = 0.0;
 
-
-
-        //Moves the flower axon servo to an up position of 0, and down position of .4.
-        flowerAxon.setPosition(flowerAxonTrigger ? gamepad2.dpad_up ? .2 : flowerHeight : 0);
+        transferServo.setPower(transferTrigger ? .7 : 0);
+        pollenServo.setPower(transferTrigger ? -.7 : 0);
     }
     @Override
     public void start(){
@@ -544,16 +434,12 @@ public class TunedTeleOP extends OpMode{
 
         //Extra Motors
         intakeMotor = addMotor(hardwareMap, "intake", true, true);
-        //intakeMotorTwo= addMotor(hardwareMap, "intakeTwo", true, true);
-        launcherMotor = addMotorEx(hardwareMap, "launcher", true, false, true);//Float so the flywheel coasts
+        launcherMotor = addMotorEx(hardwareMap, "launcher", false, false, true);//Float so the flywheel coasts
 
         //Init servos
         transferServo = addCRServo(hardwareMap, "transfer", true);
         turretServo = addCRServo(hardwareMap, "turret", true);
         pollenServo = addCRServo(hardwareMap, "pollen", true);
-        spinNoBackServo = addCRServo(hardwareMap, "spinNoBack", true);
-        flowerAxon = addServo(hardwareMap, "flowerAxon", true);
-
 
         //Analogue Input
         axonFeedback = addAnalogueInput(hardwareMap, "axon");
@@ -564,7 +450,7 @@ public class TunedTeleOP extends OpMode{
         //Init LEDs
         led = addServo(hardwareMap, "LED", true);
         LEDStrip = hardwareMap.get(GoBildaPrismDriver.class, "PRISM");
-        LEDStrip.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, new PrismAnimations.Solid(blueTeam ? Color.BLUE : Color.RED));
+        LEDStrip.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, new PrismAnimations.Solid(Color.BLUE));
 
         //Init the limelight camera for April Tag detection
         limelight = addLimelight(hardwareMap, "LL");
@@ -579,7 +465,7 @@ public class TunedTeleOP extends OpMode{
             telemetry.addData("Limelight Status", "CONNECTED & TRACKING TAGS!");
             LEDCon(led, 4);
         } else {
-            telemetry.addData("Limelight Status", "Connecting... (Ensure Panels is closed)");
+            telemetry.addData("Limelight Status", "Connecting...");
             LEDCon(led, 1);
         }
         telemetry.update();

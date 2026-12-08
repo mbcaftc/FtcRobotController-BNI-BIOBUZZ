@@ -61,7 +61,7 @@ public class IntakeAuto extends MovmentMain {
     //Each shot Velocity
     public double firstShotVelocity;
     public double secondShotVelocity;
-    public double intakeSpeed = .5;
+    public double intakeSpeed = .3;
 
     //StateMachine init
     public enum autoState {PRESTART, START, INTAKE, HOLDINTAKE, NAVTOSHOOT, STARTSHOOT, SHOOTTWO, CENTERTURRET, PARK, END}
@@ -84,7 +84,7 @@ public class IntakeAuto extends MovmentMain {
                         line(nav2, secondShot).constant(secondShot));
         
         //Navigate from final shot to the parking position.
-        shoot_to_park = path(line(secondShot, nav3).tangent().with(MainConstants.foresightConfig.maxPathSpeed.at(intakeSpeed)),
+        shoot_to_park = path(line(secondShot, nav3).tangent(),
                              line(nav3, nav4).tangent(),
                              line(nav4, parkingPose).constant(parkingPose));
 

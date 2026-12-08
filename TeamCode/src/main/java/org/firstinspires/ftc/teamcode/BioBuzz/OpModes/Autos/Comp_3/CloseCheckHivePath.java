@@ -21,14 +21,14 @@ public class CloseCheckHivePath extends CloseCheckHive {
         shotAngle = 0;
 
         //Velocities
-        shotVelocity = 965;
+        shotVelocity = 1450;
 
         initialDelay = 13;
 
         //AutoMain init
         setup();
         initHardWare();
-        //Set the breakout time to 29s because auto is long
+        //Set the breakout time to 27s
         maxTimeBreakout = 27;
         //Set up the paths
         buildPaths();

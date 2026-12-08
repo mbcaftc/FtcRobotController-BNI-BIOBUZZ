@@ -168,7 +168,6 @@ public class FarCheckHive extends BlueStartFar4PickUp {
     public void stopFeed(){
         transferServo.setPower(0);
         pollenServo.setPower(0);
-        spinNoBackServo.setPower(0);
         intake(0);
     }
 

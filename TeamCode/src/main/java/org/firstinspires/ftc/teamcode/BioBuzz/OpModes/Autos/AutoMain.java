@@ -34,11 +34,8 @@ public class AutoMain extends OpMode {
     public Follower follower;
 
     public DcMotor intakeMotor;
-    public DcMotor intakeMotorTwo;
     public DcMotorEx launcherMotor;
     public CRServo transferServo;
-    public CRServo spinNoBackServo;
-    public Servo flowerAxon;
     public CRServo turretServo;
     public CRServo pollenServo;
     public AnalogInput axonFeedback;
@@ -58,15 +55,12 @@ public class AutoMain extends OpMode {
 
     public void initHardWare(){
         intakeMotor = addMotor(hardwareMap, "intake", true, true);
-        intakeMotorTwo= addMotor(hardwareMap, "intakeTwo", true, true);
-        launcherMotor = addMotorEx(hardwareMap, "launcher", true, false, true);//Float so the flywheel coasts
+        launcherMotor = addMotorEx(hardwareMap, "launcher", false, false, true);//Float so the flywheel coasts
 
         //Init servos
         transferServo = addCRServo(hardwareMap, "transfer", true);
         turretServo = addCRServo(hardwareMap, "turret", true);
         pollenServo = addCRServo(hardwareMap, "pollen", true);
-        spinNoBackServo = addCRServo(hardwareMap, "spinNoBack", true);
-        flowerAxon = addServo(hardwareMap, "flowerAxon", true);
 
         //Init limelight
         limelight = addLimelight(hardwareMap, "LL");
@@ -130,17 +124,13 @@ public void init(){}//do not add anything needed for opmode to compile
         if(launcherMotor.getVelocity() > laucnhSpeed - 50) {
                 transferServo.setPower(servoPower);
                 pollenServo.setPower(-servoPower);
-                spinNoBackServo.setPower(-servoPower);
                 intakeMotor.setPower(-1);
-                intakeMotorTwo.setPower(-1);
         }
         else{
             shotTimer.reset();
             transferServo.setPower(0);
             pollenServo.setPower(0);
-            spinNoBackServo.setPower(0);
             intakeMotor.setPower(0);
-            intakeMotorTwo.setPower(0);
         }
     }
     public void launch(double laucnhSpeed){
@@ -149,17 +139,13 @@ public void init(){}//do not add anything needed for opmode to compile
         if(launcherMotor.getVelocity() > laucnhSpeed - 50) {
             transferServo.setPower(1);
             pollenServo.setPower(-1);
-            spinNoBackServo.setPower(-1);
             intakeMotor.setPower(-1);
-            intakeMotorTwo.setPower(-1);
         }
         else{
             shotTimer.reset();
             transferServo.setPower(0);
             pollenServo.setPower(0);
-            spinNoBackServo.setPower(0);
             intakeMotor.setPower(0);
-            intakeMotorTwo.setPower(0);
         }
     }
     private double lastError = 0;
@@ -212,29 +198,20 @@ public void init(){}//do not add anything needed for opmode to compile
         launcherMotor.setPower(power);
 
         if (currentVelocity > launchSpeed - 30) {
-            transferServo.setPower(.7);
-            pollenServo.setPower(-.7);
-            spinNoBackServo.setPower(-1);
+            transferServo.setPower(1);
+            pollenServo.setPower(-1);
             intakeMotor.setPower(-1);
-            //Only stop feeding if ball was just launched
-        } else if(currentVelocity < launchSpeed - 60){
-            shotTimer.reset();
-            transferServo.setPower(0);
-            pollenServo.setPower(0);
         }
     }
 
     public void cutPower(){
         transferServo.setPower(0);
         pollenServo.setPower(0);
-        spinNoBackServo.setPower(0);
         intakeMotor.setPower(0);
-        intakeMotorTwo.setPower(0);
         launcherMotor.setVelocity(0);
     }
     public void intake(double power){
         intakeMotor.setPower(power);
-        intakeMotorTwo.setPower(power);
     }
 
     public void calcTurretPos(){

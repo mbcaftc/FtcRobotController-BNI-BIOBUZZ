@@ -35,8 +35,8 @@ public class IntakeRightStart extends IntakeAuto {
         secondShotAngle = 0;
 
         //Velocities
-        firstShotVelocity = 990;
-        secondShotVelocity = 980;
+        firstShotVelocity = 1475;
+        secondShotVelocity = 1450;
 
         //AutoMain init
         setup();
