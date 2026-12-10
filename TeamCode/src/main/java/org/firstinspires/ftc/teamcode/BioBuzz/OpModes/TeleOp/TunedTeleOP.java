@@ -50,7 +50,7 @@ public class TunedTeleOP extends OpMode{
     //Limelight Cam data
     protected LLResult result;
     //Auto Correct X Variation
-    double autoVariation = 1;
+    double autoVariation = 1.5;
     //Autocorrect rotation speed
     double pastAxonPosition = 0;
     double totalAxonTravel = 0;
@@ -413,8 +413,8 @@ public class TunedTeleOP extends OpMode{
         turretServo.setPower(turretPower);
         axonIncrementAmount = 0.0;
 
-        transferServo.setPower(transferTrigger ? .7 : 0);
-        pollenServo.setPower(transferTrigger ? -.7 : 0);
+        transferServo.setPower(transferTrigger ? 1 : 0);
+        pollenServo.setPower(transferTrigger ? -1 : 0);
     }
     @Override
     public void start(){
