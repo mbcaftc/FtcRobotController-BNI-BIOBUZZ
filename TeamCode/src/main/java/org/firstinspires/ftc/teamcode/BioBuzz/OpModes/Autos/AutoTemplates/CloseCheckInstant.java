@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos;
+package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.AutoTemplates;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;

@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Leagues;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos.CloseCheckInstant;
+import org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.AutoTemplates.CloseCheckInstant;
 
 @Autonomous(name = "Leagues_Close_CheckInstant", group = "Leagues_Close")
 public class CloseCheckInstantShoot extends CloseCheckInstant {
