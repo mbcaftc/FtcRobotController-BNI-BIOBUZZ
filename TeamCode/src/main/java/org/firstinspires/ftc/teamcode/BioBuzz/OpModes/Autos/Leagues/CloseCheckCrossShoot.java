@@ -14,14 +14,14 @@ public class CloseCheckCrossShoot extends CloseCheckCrossMain {
 
         shootingPose = Quadrant3Back.setDeg(0);
 
-        parkingPose = ParkPoseB.setDeg(180);
+        parkingPose = ParkPoseA.setDeg(270);
         //Second shooting pose
         otherShootingPose = StartFarLeft.setDeg(270);
         //Control points for parking navigation
         nav3 = MidAroundCloseHumans.setDeg(270);
         nav4 = MidAroundCloseHumansB.setDeg(225);
 
-        shotTime = 8;
+        shotTime = 7;
 
         //Shot Angles
         shotAngle = 0;
@@ -29,13 +29,12 @@ public class CloseCheckCrossShoot extends CloseCheckCrossMain {
         //Velocities
         shotVelocity = 1450;
 
-        initialDelay = 19;
+        initialDelay = 13;
 
         //AutoMain init
         setup();
         initHardWare();
-        //Set the breakout time to 29s because auto is long
-        maxTimeBreakout = 27;
+        maxTimeBreakout = 31;
         //Set up the paths
         buildPaths();
         //Start the follower

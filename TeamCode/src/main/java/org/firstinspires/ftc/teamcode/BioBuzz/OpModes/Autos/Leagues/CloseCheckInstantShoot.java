@@ -21,7 +21,7 @@ public class CloseCheckInstantShoot extends CloseCheckInstant {
         shotAngle = 0;
 
         //Velocities
-        shotVelocity = 1450;
+        shotVelocity = 1440;
 
         initialDelay = 19;
 

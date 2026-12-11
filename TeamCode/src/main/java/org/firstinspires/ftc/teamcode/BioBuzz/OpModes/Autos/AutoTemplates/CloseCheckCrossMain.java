@@ -11,6 +11,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 
 import org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.MovmentMain;
 import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos.IntakeAuto;
+import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.UniPose;
 
 import java.util.Collections;
 import java.util.List;
@@ -31,6 +32,7 @@ public class CloseCheckCrossMain extends MovmentMain {
     public Path shootTwo_to_park;
     public Pose nav3;
     public Pose nav4;
+    public Pose mid = new UniPose(83, 20).setDeg(270);
 
     public double shotTime;
     public double initialDelay;
@@ -55,12 +57,14 @@ public class CloseCheckCrossMain extends MovmentMain {
     public autoState current = autoState.START;
 
     public void buildPaths(){
+
         //Move from start Pose
         start_to_park = path(
                 curve(startPose, shootingPose, parkingPose).linear(startPose, parkingPose)
         );
         crossHives = path(
-                line(startPose, otherShootingPose).linear(startPose, otherShootingPose, 0)
+                line(startPose, mid).linear(startPose, mid),
+                line(mid, otherShootingPose).constant(otherShootingPose)
         );
         shootTwo_to_park = path(line(otherShootingPose, nav3).tangent(),
                 line(nav3, nav4).tangent(),

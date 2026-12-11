@@ -35,8 +35,8 @@ public class IntakeCenterStart extends IntakeAuto {
         secondShotAngle = 0;
 
         //Velocities
-        firstShotVelocity = 1450;
-        secondShotVelocity = 1450;
+        firstShotVelocity = 1440;
+        secondShotVelocity = 1440;
 
         //AutoMain init
         setup();
