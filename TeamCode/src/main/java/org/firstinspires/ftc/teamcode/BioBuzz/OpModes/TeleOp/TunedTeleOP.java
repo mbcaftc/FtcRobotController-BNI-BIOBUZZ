@@ -39,10 +39,17 @@ public class TunedTeleOP extends OpMode{
     private double lastError = 0;
     private double integralSum = 0;
 
+    private final double BASE_kP = 0.007;
+    private final double BASE_kI = 0.0004;
+    private final double BASE_kD = 0.000002;
+    private final double kF = 0.00035;
+
+    /*
     private final double BASE_kP = 0.004;
     private final double BASE_kI = 0.0001;
     private final double BASE_kD = 0.00000001;
     private final double kF = 0.00035;
+    * */
     double last = 0;
     Timer OpModeTimer;
     //</editor-fold>

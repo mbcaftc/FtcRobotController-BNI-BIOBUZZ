@@ -128,7 +128,7 @@ public class IntakeAuto extends MovmentMain {
                 turretAngle = secondShotAngle;
                 if(opmodeTimer.milliseconds() - intakePositionHoldingTime > intakeHoldDuration){
                     current = autoState.STARTSHOOT;
-                    movePath(shootTwo);
+                    movePath(shootTwo, 3);
                 }
                 break;
             
@@ -144,10 +144,14 @@ public class IntakeAuto extends MovmentMain {
                 if (opmodeTimer.seconds() - secondShotStart > secondShotTime) {
                     turretAngle = 0;
                     cutPower();
+                    intakeMotor.setPower(1);
                     movePath(shoot_to_park);
                     current = autoState.PARK;
                 }
                 break;
+
+            case PARK:
+                cutPower();
         }
     }
 }
