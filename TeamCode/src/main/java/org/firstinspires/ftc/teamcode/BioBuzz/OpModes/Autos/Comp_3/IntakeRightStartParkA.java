@@ -31,7 +31,7 @@ public class IntakeRightStartParkA extends IntakeAuto {
         secondShotTime = 7.5;
 
         //Shot Angles
-        firstShotAngle = -35.5;
+        firstShotAngle = -27;
         secondShotAngle = 0;
 
         //Velocities

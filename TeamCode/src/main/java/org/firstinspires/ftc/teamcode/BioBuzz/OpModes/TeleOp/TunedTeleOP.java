@@ -105,8 +105,8 @@ public class TunedTeleOP extends OpMode{
     boolean transferTrigger = false;
     //</editor-fold>
     //<editor-fold desc="Launching Variables">
-    public double pollenNearVelocity = 1450;
-    public double pollenFarVelocity = 1475;
+    public double pollenNearVelocity = 1425;
+    public double pollenFarVelocity = 1450;
     public double pollenTargetVelocity = pollenNearVelocity;
     public double velocityStep = 25;
     public double axonIncrementAmount = 0;
@@ -387,18 +387,19 @@ public class TunedTeleOP extends OpMode{
     }
     public void runMotors(){
         //Check if any movement inputs are greater than .2 deadzone
-        if(Math.max(Math.max(Math.abs(gamepad1.left_stick_x), Math.abs(gamepad1.left_stick_y)), Math.abs(gamepad1.right_stick_x)) > .2 && !gamepad2.left_bumper){
+        /*if(Math.max(Math.max(Math.abs(gamepad1.left_stick_x), Math.abs(gamepad1.left_stick_y)), Math.abs(gamepad1.right_stick_x)) > .2 && !gamepad2.left_bumper){
             //Apply motor power based on established triggers from inputHandling(), add dampening
             double intakeDirection = gamepad1.left_bumper ? .6 : -.6;
             intakeMotor.setPower(intakeTrigger ? intakeDirection : 0);
             //intakeMotorTwo.setPower(intakeTrigger ? intakeDirection : 0);
         }
-        else {
+        else {*/
             //Apply motor power based on established triggers from inputHandling()
             int intakeDirection = gamepad1.left_bumper ? 1 : -1;
             intakeMotor.setPower(intakeTrigger ? intakeDirection : 0);
+            /*
             //intakeMotorTwo.setPower(intakeTrigger ? intakeDirection : 0);
-        }
+        }*/
 
         //Launcher and feed (overridden by LerpTeleOP)
         runLauncher();
