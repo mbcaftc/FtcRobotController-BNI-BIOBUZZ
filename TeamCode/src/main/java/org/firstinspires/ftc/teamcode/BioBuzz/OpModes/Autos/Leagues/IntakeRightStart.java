@@ -1,15 +1,15 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Comp_3;
+package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Leagues;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos.IntakeAuto;
 
-@Autonomous(name = "Comp_3_IntakeAutoParkB", group = "Comp3")
-public class IntakeCenterStart extends IntakeAuto {
+@Autonomous(name = "Leagues_Right_Intake_ParkB", group = "Leagues_Right")
+public class IntakeRightStart extends IntakeAuto {
     @Override
     public void init(){
         //Starting Position
-        startPose = StartFarLeft.setDeg(270);
+        startPose = StartFarLeftTileRight.setDeg(270);
         //Navigate to the intake position
         nav1 = TurnPoint.setDeg(0);
         //Start intake position
@@ -31,11 +31,11 @@ public class IntakeCenterStart extends IntakeAuto {
         secondShotTime = 7.5;
 
         //Shot Angles
-        firstShotAngle = 0;
+        firstShotAngle = -27;
         secondShotAngle = 0;
 
         //Velocities
-        firstShotVelocity = 1450;
+        firstShotVelocity = 1485;
         secondShotVelocity = 1450;
 
         //AutoMain init

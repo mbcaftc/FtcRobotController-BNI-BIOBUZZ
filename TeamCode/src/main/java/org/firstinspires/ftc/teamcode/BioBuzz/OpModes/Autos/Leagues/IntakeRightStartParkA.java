@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Comp_3;
+package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Leagues;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos.IntakeAuto;
 
-@Autonomous(name = "Comp3_Right_IntakeAuto_ParkA", group = "Comp3")
+@Autonomous(name = "Leagues_Right_Intake_ParkA", group = "Leagues_Right")
 public class IntakeRightStartParkA extends IntakeAuto {
     @Override
     public void init(){

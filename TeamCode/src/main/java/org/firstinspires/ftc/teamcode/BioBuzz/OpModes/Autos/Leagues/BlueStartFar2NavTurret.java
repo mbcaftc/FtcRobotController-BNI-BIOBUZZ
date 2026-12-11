@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Comp_3;
+package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Leagues;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -6,10 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.AutoTemplates.FarHiveTip;
 
 //Same as Start_At_Hive, but starts one tile (24 inches) right of it and turns the turret 37.5 degrees clockwise while the launcher spins up
-@Autonomous(name = "Comp3_Start_At_Hive_Right_ParkB", group = "Comp3")
-public class BlueStartFar2NavTurret_ParkB extends FarHiveTip {
+@Autonomous(name = "Leagues_Right_ParkA", group = "Leagues_NoIntake")
+public class BlueStartFar2NavTurret extends FarHiveTip {
     //Degrees relative to the robot, negative is clockwise
-    public double turretTarget = -37.5;
+    public double turretTarget = -27;
 
     @Override
     public void init(){
@@ -20,7 +20,7 @@ public class BlueStartFar2NavTurret_ParkB extends FarHiveTip {
         startPose = StartFarLeftTileRight.pose();
         nav1 = Quadrant1Center.pose();
         nav2 = MidAroundCloseHumans.pose();
-        parkPose = ParkPoseB.pose();
+        parkPose = ParkPoseA.pose();
         //BlueMain init
         buildPaths();
         //Start the follower
@@ -48,10 +48,17 @@ public class BlueStartFar2NavTurret_ParkB extends FarHiveTip {
                     //CRServo keeps its last power, so stop it before driving
                     turretServo.setPower(0);
                     turretState = TurretAutoState.DRIVING;
-                    turretAngle = 0;
                     //Come back to pathLogic (LOOP) after parking instead of going straight to PARK
-                    movePath(start_to_park, pathingState.PARK);
+                    movePath(start_to_park, pathingState.LOOP);
                 }
+                break;
+            case DRIVING:
+                //Only runs once the park path is done
+                turretState = TurretAutoState.CENTER_TURRET;
+                break;
+            case CENTER_TURRET:
+                //Called every loop so it stops at 0 (returns false once inside the target window)
+                turretAngle = 0;
                 break;
         }
     }

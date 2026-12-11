@@ -1,15 +1,15 @@
-package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Comp_3;
+package org.firstinspires.ftc.teamcode.BioBuzz.OpModes.Autos.Leagues;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.BioBuzz.Testing.Andrew.IntakeAutos.IntakeAuto;
 
-@Autonomous(name = "Comp3_Right_IntakeAuto", group = "Comp3")
-public class IntakeRightStart extends IntakeAuto {
+@Autonomous(name = "Leagues_Center_Intake_ParkA", group = "Leagues_Center")
+public class IntakeCenterStartParkA extends IntakeAuto {
     @Override
     public void init(){
         //Starting Position
-        startPose = StartFarLeftTileRight.setDeg(270);
+        startPose = StartFarLeft.setDeg(270);
         //Navigate to the intake position
         nav1 = TurnPoint.setDeg(0);
         //Start intake position
@@ -21,21 +21,21 @@ public class IntakeRightStart extends IntakeAuto {
         //Second shooting pose
         secondShot = StartFarLeft.setDeg(270);
         //Control points for parking navigation
-        nav3 = MidUnderHive.setDeg(270);
-        nav4 = Quadrant3Center.setDeg(270);
+        nav3 = Quadrant1Center.setDeg(270);
+        nav4 = MidAroundCloseHumans.setDeg(270);
         //Parking Pose
-        parkingPose = ParkPoseB.setDeg(180);
+        parkingPose = ParkPoseA.setDeg(180);
 
         //How long each shot may run
         firstShotTime = 7.5;
         secondShotTime = 7.5;
 
         //Shot Angles
-        firstShotAngle = -27;
+        firstShotAngle = 0;
         secondShotAngle = 0;
 
         //Velocities
-        firstShotVelocity = 1485;
+        firstShotVelocity = 1450;
         secondShotVelocity = 1450;
 
         //AutoMain init
