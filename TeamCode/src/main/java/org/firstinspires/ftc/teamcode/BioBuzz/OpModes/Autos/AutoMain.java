@@ -43,7 +43,7 @@ public class AutoMain extends OpMode {
 
     //Turret targeting values (same as TeleOP)
     public double autoVariation = 2;//Degrees of error that count as on target
-    public double kP = 0.0055;//Power per degree of error
+    public double kP = 0.0048;//Power per degree of error
     public double kStatic = 0.05;//Minimum power that actually moves the turret
     public double maxTurretPower = 0.35;
     public double turretHeadingSign = 1;//1 means positive power increases heading
