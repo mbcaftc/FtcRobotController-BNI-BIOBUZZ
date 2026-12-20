@@ -120,7 +120,32 @@ public class TunedTeleOP extends OpMode{
 
     //</editor-fold>
     public void autoTarget() {
-        if (gamepad2.y) {
+        if(Math.abs(gamepad2.right_stick_y) > .8){
+
+                //Recenter the turret to 0 degrees(straight ahead), keep the sign so it turns back toward center
+                double avgAng = turretCurrentHeading;
+                if (Math.abs(avgAng) > autoVariation) {
+                    // Power scales with error
+                    double power = kP * avgAng;
+
+                    // Add enough power to overcome friction so it doesn't stall near the target
+                    power += Math.signum(avgAng) * kStatic;
+
+                    // Cap the speed so it can't build up too much momentum
+                    power = Range.clip(power, -maxTurretPower, maxTurretPower);
+
+                    // Drive opposite the heading error
+                    axonIncrementAmount = -turretHeadingSign * power;
+                    LEDCon(led, 1);
+                } else {
+                    // Inside target window
+                    axonIncrementAmount = 0.0;
+                    LEDCon(led, 4);
+                }
+                telemetry.addData("Axon Increment Amount: ", axonIncrementAmount);
+
+        }
+        else if (gamepad2.y) {
             result = limelight.getLatestResult();
 
             double FavgX = 0;
